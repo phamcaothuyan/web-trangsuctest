@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeGems - Trang Sức Cao Cấp</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Markdown Parser for AI responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#F9F1D8',
+                            400: '#D4AF37',
+                            600: '#AA8C2C',
+                            800: '#755C1B',
+                        },
+                        dark: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #AA8C2C; }
+
+        .product-card:hover .product-action {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* AI Chat Animation */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-serif font-bold text-dark flex items-center gap-2">
+                <i class="fa-regular fa-gem text-gold-600"></i>
+                Luxe<span class="text-gold-600">Gems</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#home" class="hover:text-gold-600 transition">Trang chủ</a>
+                <a href="#collections" class="hover:text-gold-600 transition">Bộ sưu tập</a>
+                <a href="#products" class="hover:text-gold-600 transition">Sản phẩm</a>
+                <a href="#about" class="hover:text-gold-600 transition">Về chúng tôi</a>
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-5 text-gray-600">
+                <button class="hover:text-gold-600 transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <div class="relative cursor-pointer group">
+                    <i class="fa-solid fa-bag-shopping text-xl hover:text-gold-600 transition"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-gold-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-2xl hover:text-gold-600 transition" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 absolute w-full shadow-lg">
+            <a href="#home" class="block py-2 hover:text-gold-600" onclick="toggleMobileMenu()">Trang chủ</a>
+            <a href="#collections" class="block py-2 hover:text-gold-600" onclick="toggleMobileMenu()">Bộ sưu tập</a>
+            <a href="#products" class="block py-2 hover:text-gold-600" onclick="toggleMobileMenu()">Sản phẩm</a>
+            <a href="#about" class="block py-2 hover:text-gold-600" onclick="toggleMobileMenu()">Về chúng tôi</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=2070&auto=format&fit=crop" alt="Jewelry Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto mt-16">
+            <p class="text-gold-100 text-lg uppercase tracking-widest mb-4 animate-[fadeIn_1s_ease-out]">Tinh hoa trang sức</p>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight animate-[fadeIn_1.5s_ease-out]">Vẻ Đẹp Vĩnh Cửu <br> Của Sự Sang Trọng</h1>
+            <p class="text-gray-200 text-lg mb-8 max-w-2xl mx-auto animate-[fadeIn_2s_ease-out]">Khám phá bộ sưu tập độc quyền được chế tác thủ công từ những viên đá quý hiếm nhất.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-[fadeIn_2.5s_ease-out]">
+                <a href="#products" class="bg-gold-600 text-white px-10 py-4 rounded-full font-bold uppercase tracking-wide hover:bg-gold-400 transition transform hover:scale-105 shadow-lg">
+                    Mua sắm ngay
+                </a>
+                <button onclick="toggleAIModal()" class="bg-white/10 backdrop-blur-md border border-white/30 text-white px-10 py-4 rounded-full font-bold uppercase tracking-wide hover:bg-white/20 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i> Tư vấn AI
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="collections" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-dark mb-4">Danh Mục Sản Phẩm</h2>
+            <div class="w-24 h-1 bg-gold-400 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Category 1 -->
+            <div class="group relative h-96 overflow-hidden rounded-lg cursor-pointer shadow-lg">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Nhẫn">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+                    <div>
+                        <h3 class="text-white font-serif text-2xl font-bold mb-2">Nhẫn Cao Cấp</h3>
+                        <p class="text-gray-300 text-sm transform translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">Biểu tượng của tình yêu vĩnh cửu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="group relative h-96 overflow-hidden rounded-lg cursor-pointer shadow-lg">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnhdHbcec5DR_YKAsvzuo622ALp-U8jidgdg&s" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Dây chuyền">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+                    <div>
+                        <h3 class="text-white font-serif text-2xl font-bold mb-2">Dây Chuyền</h3>
+                        <p class="text-gray-300 text-sm transform translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">Nét thanh lịch trên từng đường nét</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="group relative h-96 overflow-hidden rounded-lg cursor-pointer shadow-lg">
+                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Bông tai">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-8">
+                    <div>
+                        <h3 class="text-white font-serif text-2xl font-bold mb-2">Bông Tai</h3>
+                        <p class="text-gray-300 text-sm transform translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition duration-500">Điểm nhấn rạng ngời cho khuôn mặt</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl font-bold text-dark mb-4">Sản Phẩm Nổi Bật</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">Những thiết kế được yêu thích nhất mùa này.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="filterProducts('all')" class="filter-btn active px-6 py-2 rounded-full border border-gold-600 bg-gold-600 text-white transition hover:bg-gold-800">Tất cả</button>
+                <button onclick="filterProducts('ring')" class="filter-btn px-6 py-2 rounded-full border border-gold-600 text-gold-600 hover:bg-gold-600 hover:text-white transition">Nhẫn</button>
+                <button onclick="filterProducts('necklace')" class="filter-btn px-6 py-2 rounded-full border border-gold-600 text-gold-600 hover:bg-gold-600 hover:text-white transition">Dây chuyền</button>
+                <button onclick="filterProducts('earring')" class="filter-btn px-6 py-2 rounded-full border border-gold-600 text-gold-600 hover:bg-gold-600 hover:text-white transition">Bông tai</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be injected via JS -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border-b-2 border-dark text-dark font-bold pb-1 hover:text-gold-600 hover:border-gold-600 transition">Xem Tất Cả Sản Phẩm</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value/About Section -->
+    <section id="about" class="py-20 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1615655406736-b37c4fabf923?q=80&w=2070&auto=format&fit=crop" class="rounded-lg shadow-2xl" alt="Chế tác trang sức">
+            </div>
+            <div class="w-full md:w-1/2">
+                <h4 class="text-gold-600 font-bold uppercase tracking-widest mb-2">Câu chuyện thương hiệu</h4>
+                <h2 class="font-serif text-4xl font-bold text-dark mb-6">Nghệ Thuật Của Sự Tinh Xảo</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Tại LuxeGems, mỗi món trang sức không chỉ là phụ kiện, mà là một tác phẩm nghệ thuật kể lại câu chuyện của riêng bạn. Chúng tôi cam kết sử dụng những nguyên liệu ethically sourced (có nguồn gốc đạo đức) và được chế tác bởi những nghệ nhân hàng đầu.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <i class="fa-solid fa-gem text-3xl text-gold-600 mb-3"></i>
+                        <h5 class="font-bold text-dark">Đá Quý Tự Nhiên</h5>
+                        <p class="text-sm text-gray-500">Kiểm định GIA quốc tế</p>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-hand-holding-heart text-3xl text-gold-600 mb-3"></i>
+                        <h5 class="font-bold text-dark">Chế Tác Thủ Công</h5>
+                        <p class="text-sm text-gray-500">Tỉ mỉ từng chi tiết</p>
+                    </div>
+                </div>
+                <button class="bg-dark text-white px-8 py-3 rounded hover:bg-gold-600 transition">Tìm Hiểu Thêm</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="bg-gold-100 py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-serif text-3xl font-bold text-dark mb-4">Đăng Ký Nhận Tin</h2>
+            <p class="text-gray-600 mb-8">Nhận thông báo về bộ sưu tập mới và ưu đãi độc quyền.</p>
+            <div class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Email của bạn..." class="flex-1 px-5 py-3 rounded-l-full border-none focus:ring-2 focus:ring-gold-400 outline-none">
+                <button class="bg-dark text-white px-8 py-3 rounded-r-full font-bold hover:bg-gold-600 transition">Gửi</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div>
+                <a href="#" class="text-2xl font-serif font-bold flex items-center gap-2 mb-6">
+                    <i class="fa-regular fa-gem text-gold-400"></i>
+                    Luxe<span class="text-gold-400">Gems</span>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Địa chỉ mua sắm trang sức uy tín hàng đầu, mang lại vẻ đẹp sang trọng và đẳng cấp cho phái đẹp.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-gold-400">Liên Kết</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-gold-400 transition">Về chúng tôi</a></li>
+                    <li><a href="#" class="hover:text-gold-400 transition">Chính sách bảo hành</a></li>
+                    <li><a href="#" class="hover:text-gold-400 transition">Vận chuyển & Đổi trả</a></li>
+                    <li><a href="#" class="hover:text-gold-400 transition">Liên hệ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-gold-400">Liên Hệ</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot"></i> 123 Đường Lê Lợi, Q1, TP.HCM</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone"></i> 0909 123 456</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-envelope"></i> support@luxegems.vn</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-6 text-gold-400">Theo Dõi</h4>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold-600 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold-600 transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold-600 transition"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-xs">
+            &copy; 2024 LuxeGems. Designed by Gemini. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-dark text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-24 transition-transform duration-300 z-50 flex items-center gap-3">
+        <i class="fa-solid fa-check-circle text-gold-400 text-xl"></i>
+        <div>
+            <h4 class="font-bold text-sm">Thành công!</h4>
+            <p class="text-xs text-gray-300">Đã thêm sản phẩm vào giỏ.</p>
+        </div>
+    </div>
+
+    <!-- AI Assistant Floating Button -->
+    <button onclick="toggleAIModal()" class="hidden md:flex fixed bottom-8 right-8 bg-dark text-white p-4 rounded-full shadow-2xl hover:bg-gold-600 transition z-40 items-center justify-center group animate-bounce hover:animate-none">
+        <i class="fa-solid fa-wand-magic-sparkles text-xl group-hover:rotate-12 transition text-gold-400 group-hover:text-white"></i>
+        <span class="ml-2 font-bold hidden group-hover:block transition-all duration-300">Tư vấn AI</span>
+    </button>
+
+    <!-- AI Modal -->
+    <div id="ai-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <!-- Header -->
+            <div class="bg-dark p-4 flex justify-between items-center text-white">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
+                    <h3 class="font-serif font-bold text-lg">Trợ Lý Stylist ✨</h3>
+                </div>
+                <button onclick="toggleAIModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            
+            <!-- Chat Body -->
+            <div id="ai-chat-body" class="flex-1 p-6 overflow-y-auto bg-gray-50 space-y-4">
+                <div class="flex gap-3 items-start">
+                    <div class="w-8 h-8 rounded-full bg-gold-600 flex items-center justify-center text-white flex-shrink-0">
+                        <i class="fa-solid fa-robot text-xs"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-sm leading-relaxed">
+                        Chào bạn! Tôi là trợ lý AI của LuxeGems. Bạn đang tìm kiếm trang sức cho dịp đặc biệt nào, hay muốn tìm phong cách gì?
+                    </div>
+                </div>
+                <!-- Dynamic Content Here -->
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 bg-white border-t border-gray-100">
+                <div class="flex gap-2">
+                    <input type="text" id="ai-input" placeholder="Ví dụ: Tìm quà sinh nhật vợ dưới 20 triệu..." 
+                           class="flex-1 px-4 py-2 border rounded-full focus:outline-none focus:border-gold-600 focus:ring-1 focus:ring-gold-600 text-sm"
+                           onkeypress="if(event.key === 'Enter') sendToGemini()">
+                    <button onclick="sendToGemini()" class="bg-gold-600 text-white w-10 h-10 rounded-full hover:bg-gold-800 transition flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-paper-plane text-sm"></i>
+                    </button>
+                </div>
+                <p class="text-[10px] text-gray-400 text-center mt-2">Được hỗ trợ bởi Gemini AI. Thông tin chỉ mang tính chất tham khảo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Mock Data with FIXED Image URLs
+        const products = [
+            {
+                id: 1,
+                name: "Nhẫn Kim Cương Solitaire",
+                price: "25.000.000₫",
+                category: "ring",
+                image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Dây Chuyền Vàng 18K",
+                price: "12.500.000₫",
+                category: "necklace",
+                image: "https://images.unsplash.com/photo-1599643478518-17488fbbcd75?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Bông Tai Ngọc Trai",
+                price: "4.200.000₫",
+                category: "earring",
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 4,
+                name: "Nhẫn Đính Hôn Sapphire",
+                price: "18.900.000₫",
+                category: "ring",
+                image: "https://images.unsplash.com/photo-1598560917505-59c3671239c8?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 5,
+                name: "Dây Chuyền Bạc Ý",
+                price: "1.500.000₫",
+                category: "necklace",
+                image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 6,
+                name: "Bông Tai Đá Ruby",
+                price: "8.500.000₫",
+                category: "earring",
+                image: "https://www.ajc.com.vn/uploads/plugin/product_items/28/1573723433-560390769-bong-tai-vang-14-k-g-n-a-ruby.jpg"
+            },
+            {
+                id: 7,
+                name: "Nhẫn Cưới Eternity",
+                price: "30.000.000₫",
+                category: "ring",
+                image: "https://images.unsplash.com/photo-1603561596112-0a1329086a24?q=80&w=2070&auto=format&fit=crop"
+            },
+            {
+                id: 8,
+                name: "Vòng Cổ Ngọc Bích",
+                price: "15.000.000₫",
+                category: "necklace",
+                image: "https://images.unsplash.com/photo-1602752250055-567f4a163bc6?q=80&w=2070&auto=format&fit=crop"
+            }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+        const cartCountEl = document.getElementById('cart-count');
+        let cartCount = 0;
+
+        // Render Function
+        function renderProducts(filter = 'all') {
+            productGrid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card bg-white rounded-lg shadow hover:shadow-xl transition duration-300 overflow-hidden fade-in';
+                productCard.innerHTML = `
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="product-action absolute bottom-0 left-0 right-0 bg-white/90 p-3 flex justify-center gap-4 opacity-0 transform translate-y-full transition-all duration-300">
+                            <button onclick="addToCart()" class="text-dark hover:text-gold-600 tooltip" title="Thêm vào giỏ"><i class="fa-solid fa-cart-plus text-lg"></i></button>
+                            <button class="text-dark hover:text-gold-600" title="Xem nhanh"><i class="fa-regular fa-eye text-lg"></i></button>
+                            <button class="text-dark hover:text-red-500" title="Yêu thích"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-dark text-white text-xs px-2 py-1 uppercase tracking-wide">Mới</span>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">${getCategoryName(product.category)}</p>
+                        <h3 class="font-serif font-bold text-lg mb-2 truncate">${product.name}</h3>
+                        <p class="text-gold-600 font-bold">${product.price}</p>
+                    </div>
+                `;
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // Helper: Category Name
+        function getCategoryName(cat) {
+            if (cat === 'ring') return 'Nhẫn';
+            if (cat === 'necklace') return 'Dây Chuyền';
+            if (cat === 'earring') return 'Bông Tai';
+            return 'Trang Sức';
+        }
+
+        // Filter Function
+        function filterProducts(category) {
+            // Update active button state
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-gold-600', 'text-white');
+                btn.classList.add('text-gold-600', 'hover:bg-gold-600', 'hover:text-white');
+            });
+            
+            // Highlight clicked button
+            const activeBtn = event.target;
+            activeBtn.classList.remove('text-gold-600', 'hover:bg-gold-600', 'hover:text-white');
+            activeBtn.classList.add('bg-gold-600', 'text-white');
+
+            renderProducts(category);
+        }
+
+        // Cart Function
+        function addToCart() {
+            cartCount++;
+            cartCountEl.innerText = cartCount;
+            
+            // Show Toast
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-24');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- GEMINI AI INTEGRATION ---
+        
+        function toggleAIModal() {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('ai-input').focus();
+            }
+        }
+
+        async function sendToGemini() {
+            const inputField = document.getElementById('ai-input');
+            const userQuery = inputField.value.trim();
+            const chatBody = document.getElementById('ai-chat-body');
+
+            if (!userQuery) return;
+
+            // 1. Add User Message
+            chatBody.innerHTML += `
+                <div class="flex gap-3 items-start justify-end fade-in">
+                    <div class="bg-dark text-white p-3 rounded-2xl rounded-tr-none shadow-sm text-sm max-w-[80%]">
+                        ${userQuery}
+                    </div>
+                </div>
+            `;
+            
+            inputField.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // 2. Add Loading Indicator
+            const loadingId = 'loading-' + Date.now();
+            chatBody.innerHTML += `
+                <div id="${loadingId}" class="flex gap-3 items-start fade-in">
+                    <div class="w-8 h-8 rounded-full bg-gold-600 flex items-center justify-center text-white flex-shrink-0">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs animate-spin"></i>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 flex gap-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // 3. Prepare Prompt for Gemini
+            // We include the product list so Gemini knows what we have in stock
+            const systemPrompt = `
+                Bạn là một chuyên gia tư vấn trang sức cao cấp của LuxeGems.
+                Nhiệm vụ của bạn là tư vấn cho khách hàng dựa trên danh sách sản phẩm có sẵn dưới đây.
+                
+                DANH SÁCH SẢN PHẨM:
+                ${JSON.stringify(products)}
+                
+                YÊU CẦU:
+                1. Trả lời bằng tiếng Việt, giọng điệu sang trọng, lịch sự và chuyên nghiệp.
+                2. Chỉ gợi ý các sản phẩm có trong danh sách trên.
+                3. Nếu khách hàng hỏi về sản phẩm không có, hãy khéo léo gợi ý sản phẩm tương tự.
+                4. Ngắn gọn, súc tích (dưới 150 từ).
+                5. Dùng Markdown để bôi đậm tên sản phẩm hoặc giá tiền.
+            `;
+
+            try {
+                // 4. Call Gemini API
+                const apiKey = ""; // API Key provided by environment
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{ text: systemPrompt + "\n\nKhách hàng hỏi: " + userQuery }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Xin lỗi, hiện tại tôi đang bận. Vui lòng thử lại sau.";
+
+                // 5. Remove Loading & Show Response
+                document.getElementById(loadingId).remove();
+                
+                // Parse Markdown simply for bold text
+                const formattedText = marked.parse(aiText);
+
+                chatBody.innerHTML += `
+                    <div class="flex gap-3 items-start fade-in">
+                        <div class="w-8 h-8 rounded-full bg-gold-600 flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-robot text-xs"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-sm leading-relaxed prose prose-sm max-w-none text-gray-700">
+                            ${formattedText}
+                        </div>
+                    </div>
+                `;
+
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                chatBody.innerHTML += `
+                    <div class="flex gap-3 items-start fade-in">
+                        <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white flex-shrink-0">
+                            <i class="fa-solid fa-exclamation text-xs"></i>
+                        </div>
+                        <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 text-sm text-red-500">
+                            Có lỗi xảy ra khi kết nối. Vui lòng thử lại.
+                        </div>
+                    </div>
+                `;
+                console.error(error);
+            }
+
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Initial Render
+        renderProducts();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
+
